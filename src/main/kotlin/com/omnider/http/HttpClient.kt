@@ -39,6 +39,9 @@ class HttpClient(
     fun patch(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
         request("PATCH", path, null, body, false)
 
+    fun delete(path: String, query: Map<String, Any?>? = null): Map<String, Any?> =
+        request("DELETE", path, query, null, false)
+
     fun request(
         method: String,
         path: String,
