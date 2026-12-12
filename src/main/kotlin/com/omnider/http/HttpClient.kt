@@ -36,6 +36,9 @@ class HttpClient(
     fun put(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
         request("PUT", path, null, body, false)
 
+    fun patch(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
+        request("PATCH", path, null, body, false)
+
     fun request(
         method: String,
         path: String,
