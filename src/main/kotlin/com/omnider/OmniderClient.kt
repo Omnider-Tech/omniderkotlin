@@ -1,8 +1,13 @@
 package com.omnider
 
 import com.omnider.http.HttpClient
+import com.omnider.resource.Agents
 import com.omnider.resource.Contacts
+import com.omnider.resource.Departments
+import com.omnider.resource.Labels
 import com.omnider.resource.OAuth
+import com.omnider.resource.Templates
+import com.omnider.resource.WhatsappTemplates
 import okhttp3.OkHttpClient
 
 /** Omnider REST API client. */
@@ -15,6 +20,11 @@ class OmniderClient(
     val baseUri: String
     val contacts: Contacts
     val oauth: OAuth
+    val labels: Labels
+    val departments: Departments
+    val agents: Agents
+    val templates: Templates
+    val whatsappTemplates: WhatsappTemplates
 
     init {
         this.apiKey = apiKey
@@ -22,6 +32,11 @@ class OmniderClient(
         val http = HttpClient(this.baseUri, apiKey, httpClient)
         this.contacts = Contacts(http)
         this.oauth = OAuth(http)
+        this.labels = Labels(http)
+        this.departments = Departments(http)
+        this.agents = Agents(http)
+        this.templates = Templates(http)
+        this.whatsappTemplates = WhatsappTemplates(http)
     }
 
     companion object {
