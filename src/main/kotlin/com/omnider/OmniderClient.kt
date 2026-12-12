@@ -8,6 +8,7 @@ import com.omnider.resource.Campaigns
 import com.omnider.resource.Channels
 import com.omnider.resource.Contacts
 import com.omnider.resource.Departments
+import com.omnider.resource.Emails
 import com.omnider.resource.Labels
 import com.omnider.resource.Messages
 import com.omnider.resource.OAuth
@@ -35,6 +36,7 @@ class OmniderClient(
     val appointments: Appointments
     val calls: Calls
     val messages: Messages
+    val emails: Emails
 
     init {
         this.apiKey = apiKey
@@ -52,6 +54,7 @@ class OmniderClient(
         this.appointments = Appointments(http)
         this.calls = Calls(http)
         this.messages = Messages(http)
+        this.emails = Emails(http)
     }
 
     companion object {
