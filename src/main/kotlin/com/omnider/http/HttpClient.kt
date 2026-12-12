@@ -18,26 +18,30 @@ class HttpClient(
     private val apiKey: String,
     client: OkHttpClient? = null,
 ) {
-    private val baseUri = baseUri.trimEnd('/')
+    val baseUri = baseUri.trimEnd('/')
     private val client = client ?: OkHttpClient.Builder().callTimeout(30, TimeUnit.SECONDS).build()
     private val gson = Gson()
-    private val mapType = object : TypeToken<Map<String, Any?>>() {}.type
+    private val mapType = object : TypeToken<Map<String, @JvmSuppressWildcards Any>>() {}.type
     private val jsonMedia = "application/json; charset=utf-8".toMediaType()
 
     fun get(path: String, query: Map<String, Any?>? = null): Map<String, Any?> =
-        request("GET", path, query, null)
+        request("GET", path, query, null, false)
 
     fun post(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
-        request("POST", path, null, body)
+        request("POST", path, null, body, false)
+
+    fun postPublic(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
+        request("POST", path, null, body, true)
 
     fun put(path: String, body: Map<String, Any?>? = null): Map<String, Any?> =
-        request("PUT", path, null, body)
+        request("PUT", path, null, body, false)
 
     fun request(
         method: String,
         path: String,
         query: Map<String, Any?>?,
         body: Map<String, Any?>?,
+        isPublic: Boolean = false,
     ): Map<String, Any?> {
         var uri = "$baseUri/${path.removePrefix("/")}"
         val qs = buildQuery(query)
@@ -48,8 +52,10 @@ class HttpClient(
         val builder = Request.Builder()
             .url(uri)
             .header("Accept", "application/json")
-            .header("Authorization", "Bearer $apiKey")
-            .header("X-API-Token", apiKey)
+        if (!isPublic && apiKey.isNotEmpty()) {
+            builder.header("Authorization", "Bearer $apiKey")
+            builder.header("X-API-Token", apiKey)
+        }
 
         if (body != null) {
             builder.method(method, gson.toJson(body).toRequestBody(jsonMedia))

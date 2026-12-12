@@ -55,3 +55,24 @@ println(omnider.baseUri)
 | `contacts.upsert` | `PUT /contacts/update` |
 
 Auth: `Authorization: Bearer` + `X-API-Token`. Responses are native maps/dicts/objects.
+
+## OAuth (Authorization Code + PKCE)
+
+```text
+oauth.createAuthorizationUrl  → GET /oauth/authorize (URL + PKCE)
+oauth.exchangeCode            → POST /oauth/token (authorization_code)
+oauth.refresh                 → POST /oauth/token (refresh_token)
+```
+
+```kotlin
+val bootstrap = OmniderClient(apiKey = "")
+val auth = bootstrap.oauth.createAuthorizationUrl(
+    mapOf(
+        "client_id" to "my-app",
+        "redirect_uri" to "https://app.example.com/oauth/callback",
+        "scope" to listOf("contacts:list"),
+    ),
+)
+```
+
+Empty API key is allowed for OAuth bootstrap. Token calls omit auth headers.

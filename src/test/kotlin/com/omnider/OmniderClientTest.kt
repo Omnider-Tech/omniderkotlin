@@ -15,9 +15,9 @@ class OmniderClientTest {
     }
 
     @Test
-    fun rejectsEmptyApiKey() {
-        assertFailsWith<IllegalArgumentException> {
-            OmniderClient("")
-        }
+    fun allowsEmptyApiKeyForOAuthBootstrap() {
+        val client = OmniderClient("")
+        assertEquals("", client.apiKey)
+        assertNotNull(client.oauth)
     }
 }
