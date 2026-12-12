@@ -3,6 +3,7 @@ package com.omnider
 import com.omnider.http.HttpClient
 import com.omnider.resource.Agents
 import com.omnider.resource.Campaigns
+import com.omnider.resource.Channels
 import com.omnider.resource.Contacts
 import com.omnider.resource.Departments
 import com.omnider.resource.Labels
@@ -27,6 +28,7 @@ class OmniderClient(
     val templates: Templates
     val whatsappTemplates: WhatsappTemplates
     val campaigns: Campaigns
+    val channels: Channels
 
     init {
         this.apiKey = apiKey
@@ -40,6 +42,7 @@ class OmniderClient(
         this.templates = Templates(http)
         this.whatsappTemplates = WhatsappTemplates(http)
         this.campaigns = Campaigns(http)
+        this.channels = Channels(http)
     }
 
     companion object {
