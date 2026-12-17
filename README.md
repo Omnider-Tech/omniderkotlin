@@ -56,7 +56,7 @@ Gradle (Kotlin DSL):
 
 ```kotlin
 dependencies {
-    implementation("com.omnider:omnider-kotlin:0.1.3")
+    implementation("com.omnider:omnider-kotlin:0.1.4")
 }
 ```
 
@@ -131,7 +131,7 @@ Empty API key is allowed for OAuth bootstrap. Token calls omit auth headers.
 
 `campaigns.list` → `GET /campaigns` (`page`, `search`, `channel_id`, `status`, `is_active`).
 
-`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`.
+`channels.list` / `connection` → `GET /channels`, `GET /channels/:id/connection`. `ai` / `updateAi`, `persona` / `updatePersona`, `autoLabel` / `updateAutoLabel`, `sessionReminder` / `updateSessionReminder` → `GET|PATCH /channels/:id/ai`, `/ai/persona`, `/ai/auto-label`, `/ai/session-reminder`.
 
 `appointments.availability` / `create` / `retrieve` / `cancel` → `GET /appointments/availability`, `POST /appointments`, `GET /appointments/:id`, `PATCH /appointments/:id`.
 

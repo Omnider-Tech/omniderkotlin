@@ -24,4 +24,31 @@ class Channels(private val http: HttpClient) {
 
     fun connection(id: String): Map<String, Any?> =
         http.get("/channels/${URLEncoder.encode(id, StandardCharsets.UTF_8)}/connection")
+
+    fun ai(id: String): Map<String, Any?> = http.get(aiPath(id))
+
+    fun updateAi(id: String, body: Map<String, Any?>): Map<String, Any?> = http.patch(aiPath(id), body)
+
+    fun persona(id: String): Map<String, Any?> = http.get(personaPath(id))
+
+    fun updatePersona(id: String, body: Map<String, Any?>): Map<String, Any?> =
+        http.patch(personaPath(id), body)
+
+    fun autoLabel(id: String): Map<String, Any?> = http.get(autoLabelPath(id))
+
+    fun updateAutoLabel(id: String, body: Map<String, Any?>): Map<String, Any?> =
+        http.patch(autoLabelPath(id), body)
+
+    fun sessionReminder(id: String): Map<String, Any?> = http.get(sessionReminderPath(id))
+
+    fun updateSessionReminder(id: String, body: Map<String, Any?>): Map<String, Any?> =
+        http.patch(sessionReminderPath(id), body)
+
+    private fun aiPath(id: String) = "/channels/${URLEncoder.encode(id, StandardCharsets.UTF_8)}/ai"
+
+    private fun personaPath(id: String) = "${aiPath(id)}/persona"
+
+    private fun autoLabelPath(id: String) = "${aiPath(id)}/auto-label"
+
+    private fun sessionReminderPath(id: String) = "${aiPath(id)}/session-reminder"
 }
