@@ -23,11 +23,6 @@ kotlin {
     jvmToolchain(17)
 }
 
-java {
-    withJavadocJar()
-    withSourcesJar()
-}
-
 tasks.test {
     useJUnitPlatform()
     exclude("**/ContactsIntegrationTest.class")
